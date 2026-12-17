@@ -56,6 +56,9 @@ export const getIssueTypeBadge = (issueType) => {
 };
 
 export const extractApiError = (err, fallback = 'Something went wrong. Please try again.') => {
+  if (err?.response?.status === 405) {
+    return 'API backend is not connected (HTTP 405). Deploy the backend and set VITE_API_URL in your frontend environment variables.';
+  }
   if (err?.response?.data?.errors?.length) {
     return err.response.data.errors.map((e) => e.message).join(' • ');
   }

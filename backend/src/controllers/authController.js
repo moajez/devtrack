@@ -1,5 +1,10 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const {
+  DEMO_EMAIL,
+  DEMO_PASSWORD,
+  seedDemoWorkspace,
+} = require('../utils/seedDemoUser');
 
 const generateToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, {
@@ -36,8 +41,16 @@ const register = async (req, res) => {
  */
 const login = async (req, res) => {
   const { email, password } = req.body;
+  const normalizedEmail = email.toLowerCase();
 
-  const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
+  let user = await User.findOne({ email: normalizedEmail }).select('+password');
+
+  // Auto-provision the demo workspace on a fresh database (e.g., new MongoDB Atlas cluster)
+  if (!user && normalizedEmail === DEMO_EMAIL && password === DEMO_PASSWORD) {
+    await seedDemoWorkspace({ resetExisting: false });
+    user = await User.findOne({ email: normalizedEmail }).select('+password');
+  }
+
   if (!user || !(await user.matchPassword(password))) {
     res.status(401);
     throw new Error('Invalid email or password');
