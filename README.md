@@ -1,191 +1,220 @@
 # DevTrack — Project & Issue Management Platform
 
-DevTrack is a full-stack **MERN** (MongoDB, Express.js, React, Node.js) project and issue tracking platform built for managing software projects, prioritizing tasks, reporting bugs, and tracking real-time completion progress.
+## 1. Project Introduction
+
+**DevTrack** is a full-stack **MERN** (MongoDB, Express.js, React, Node.js) project and issue management application designed for developers and small teams to organize projects, track task progress, report software bugs, and collaborate through task comments.
 
 ---
 
-## Features
+## 2. Problem Statement
 
-- **Dashboard Overview**: Real-time KPI cards (Total Projects, Total Tasks, In Progress, Completed), project progress bars, Quick Stats completion donut chart, and an interactive 3-column Kanban Task Board (`Todo`, `In Progress`, `Completed`).
-- **Project Management**: Create, edit, search, filter, and delete projects with category tags, target dates, accent colors, and cascade cleanup of associated tasks and comments.
-- **Task & Bug Management**: Create, update, and delete tasks or bug reports (`Task`, `Bug`, `Feature`) with priority levels (`Low`, `Medium`, `High`) and due dates.
-- **Search & Multi-Criteria Filtering**: Filter tasks by keyword search, status, priority, issue type, and project on both the Dashboard and My Tasks views.
-- **Task Comments**: Discuss tasks and record bug reproduction steps with persisted MongoDB comments.
-- **JWT Authentication & Account Settings**: Secure user registration and login with `bcryptjs` password hashing, JWT Bearer tokens, editable developer profile, and password updates.
+Early-stage software teams and student developers often juggle spreadsheets, chat messages, and sticky notes to track project milestones and bug reports. Without a structured system, it is difficult to see overall completion percentages, filter overdue or high-priority bugs, or keep task discussions tied to the codebase. **DevTrack** solves this by providing a unified dashboard, project-level progress tracking, Kanban and table task views, and validated REST APIs backed by persistent MongoDB storage.
 
 ---
 
-## Technology Stack
+## 3. Features and Functionality
+
+| Feature | Functionality |
+| --- | --- |
+| **Dashboard Overview** | KPI cards for Total Projects, Total Tasks, In Progress, and Completed tasks; My Projects progress bars; Quick Stats completion ring; Kanban Task Board |
+| **Project Management** | Create, view, edit, search, filter by status, and delete projects (cascades cleanup to tasks and comments) |
+| **Project Details** | Dedicated project page with status breakdown (`Todo`, `In Progress`, `Completed`, `Bugs`), progress bar, and scoped Kanban board |
+| **Task & Bug Management** | Create, edit, and delete tasks categorized as `Task`, `Bug`, or `Feature` with due dates and descriptions |
+| **Status & Priority Tracking** | Track status (`Todo`, `In Progress`, `Completed`) and priority (`Low`, `Medium`, `High`) |
+| **Search & Filters** | Live search and multi-filter toolbar by status, priority, issue type, and project, plus List/Board view toggle |
+| **Task Comments** | Add and delete MongoDB-persisted comments on tasks for updates and bug reproduction steps |
+| **Authentication & Account** | JWT + `bcryptjs` registration and login, editable developer profile, workspace preferences, and password update |
+
+---
+
+## 4. Technologies Used
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | React, Vite, React Router, Axios, Lucide React |
-| Styling | Tailwind CSS v4 |
-| Backend | Node.js, Express.js (v5) |
-| Database & ODM | MongoDB / MongoDB Atlas + Mongoose |
-| Authentication | JSON Web Tokens (`jsonwebtoken`) + `bcryptjs` |
-| Validation | `express-validator` + centralized error middleware |
-| API Testing | `node:test` + `supertest`, Postman collection included |
+| **Frontend** | React, Vite, React Router DOM, Axios, Lucide React |
+| **Styling** | Tailwind CSS v4 |
+| **Backend** | Node.js, Express.js v5 |
+| **Database & ODM** | MongoDB / MongoDB Atlas, Mongoose |
+| **Authentication** | JSON Web Tokens (`jsonwebtoken`), `bcryptjs` |
+| **Validation** | `express-validator`, centralized Express error middleware |
+| **API Testing** | `node:test`, `supertest`, Postman |
+| **Version Control** | Git & GitHub |
 
 ---
 
-## Architecture
+## 5. Application Architecture
 
 ```text
 React Frontend (Vite + Tailwind CSS)
-  ├── Dashboard · Projects · Project Details · My Tasks · Profile · Settings
-  └── Axios HTTP Client (Bearer JWT Interceptor)
+  ├── Pages: Dashboard · Projects · Project Details · My Tasks · Profile · Settings
+  └── Axios Client (JWT Bearer Interceptor)
           │
           ▼  REST API (/api/*)
 Node.js + Express.js Backend
-  ├── Routes (authRoutes, projectRoutes, taskRoutes, dashboardRoutes)
-  ├── Middleware (JWT protect, express-validator, errorHandler)
-  └── Controllers (Business logic & aggregation)
+  ├── Routes: /api/auth · /api/dashboard · /api/projects · /api/tasks
+  ├── Middleware: JWT protect · express-validator · errorHandler
+  └── Controllers & Aggregation Helpers
           │
           ▼  Mongoose ODM
 MongoDB / MongoDB Atlas
-  └── Collections: users, projects, tasks, comments
+  └── Collections: users · projects · tasks · comments
 ```
 
-### Folder Structure
+For full database schemas, indexing, and security details, see [docs/architecture.md](./docs/architecture.md).
+
+### Repository Structure
 
 ```text
 devtrack/
-├── backend/
-│   ├── src/
-│   │   ├── config/db.js
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── utils/
-│   │   ├── app.js
-│   │   └── server.js
-│   ├── tests/api.test.js
-│   ├── .env.example
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── services/api.js
-│   │   ├── utils/formatters.js
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env.example
-│   └── package.json
-├── postman/DevTrack_API.postman_collection.json
+├── frontend/          # React + Vite + Tailwind CSS application
+├── backend/           # Node.js + Express + Mongoose REST API & tests
+├── screenshots/       # Application screenshots
 ├── docs/
-│   ├── CODE0_REPORT.md
-│   ├── TESTING_EVIDENCE.md
-│   └── screenshots/
+│   ├── architecture.md
+│   ├── code0-usage.md
+│   └── testing-report.md
+├── postman/           # Postman API collection
+├── .env.example       # Combined environment variable reference
+├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Installation & Setup
+## 6. Screenshots
+
+### Dashboard
+![DevTrack Dashboard](./screenshots/dashboard.png)
+
+### Projects Management
+![DevTrack Projects](./screenshots/projects.png)
+
+### My Tasks & Issues (Search, Filters & Inline Status)
+![DevTrack My Tasks](./screenshots/tasks.png)
+
+### Task Details & Comments Modal
+![DevTrack Task Detail Modal](./screenshots/task-detail-modal.png)
+
+### Login Screen
+![DevTrack Login](./screenshots/login.png)
+
+---
+
+## 7. Installation and Setup Instructions
 
 ### Prerequisites
-- Node.js 18+ (tested with Node.js v22)
-- MongoDB Atlas cluster or local MongoDB (`mongodb://127.0.0.1:27017`)
+- Node.js 18+ (verified on Node.js v22)
+- MongoDB Atlas URI or local MongoDB instance (`mongodb://127.0.0.1:27017`)
 
-### 1. Configure Environment Variables
-
-**Backend (`backend/.env`)** — copy from `backend/.env.example`:
-```env
-PORT=5001
-MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/devtrack?retryWrites=true&w=majority
-JWT_SECRET=replace_with_a_strong_random_secret
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
-NODE_ENV=development
+### Step 1: Clone the Repository
+```bash
+git clone <your-public-github-repo-url>
+cd devtrack
 ```
 
-**Frontend (`frontend/.env`)** — copy from `frontend/.env.example`:
-```env
-VITE_API_URL=http://localhost:5001/api
-```
-*(In local development, Vite also proxies `/api` to `http://localhost:5001` via `vite.config.js`.)*
-
-### 2. Install Dependencies & Seed Demo Data
+### Step 2: Configure Environment Variables
+Never commit `.env` files, MongoDB credentials, or JWT secrets. Copy the example files and fill in your values:
 
 ```bash
-# Backend
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+See [.env.example](./.env.example) for the complete list of variables:
+- `PORT` (default `5001`)
+- `MONGO_URI` (MongoDB Atlas connection string or local MongoDB URI)
+- `JWT_SECRET` (strong random secret for signing JWTs)
+- `JWT_EXPIRES_IN` (e.g., `7d`)
+- `CLIENT_URL` (frontend origin, e.g., `http://localhost:5173`)
+- `VITE_API_URL` (backend base API URL, e.g., `http://localhost:5001/api`)
+
+### Step 3: Install Dependencies & Seed Demo Data
+```bash
 cd backend
 npm install
 npm run seed   # Optional: creates demo user moajez@devtrack.dev / password123
 
-# Frontend
 cd ../frontend
 npm install
 ```
 
-### 3. Run Frontend and Backend
+---
+
+## 8. How to Run Frontend and Backend
+
+Run the backend and frontend in separate terminals:
 
 ```bash
-# Terminal 1 — Start Express API (http://localhost:5001)
+# Terminal 1 — Backend API (http://localhost:5001)
 cd backend
 npm run dev
 
-# Terminal 2 — Start Vite React App (http://localhost:5173)
+# Terminal 2 — Frontend React App (http://localhost:5173)
 cd frontend
 npm run dev
 ```
 
+Open `http://localhost:5173` in your browser. You can register a new account or click **"Try Demo Workspace (moajez@devtrack.dev)"** on the login page if you ran `npm run seed`.
+
 ---
 
-## API Reference & Postman
+## 9. API Documentation
 
-Import [DevTrack_API.postman_collection.json](./postman/DevTrack_API.postman_collection.json) into Postman to test all endpoints interactively.
+A ready-to-import Postman collection is available at [postman/DevTrack_API.postman_collection.json](./postman/DevTrack_API.postman_collection.json).
 
 | Method | Endpoint | Description | Auth |
 | --- | --- | --- | --- |
-| `GET` | `/api/health` | Service & MongoDB connection check | Public |
-| `POST` | `/api/auth/register` | Register a new user | Public |
-| `POST` | `/api/auth/login` | Login and receive JWT | Public |
-| `GET` | `/api/auth/me` | Get authenticated user | Bearer |
-| `PUT` | `/api/auth/profile` | Update profile & preferences | Bearer |
-| `PUT` | `/api/auth/password` | Change password | Bearer |
-| `GET` | `/api/dashboard` | Dashboard KPIs, projects & board tasks | Bearer |
-| `GET` | `/api/projects` | List projects (`?search=`, `?status=`) | Bearer |
-| `POST` | `/api/projects` | Create project | Bearer |
-| `GET` | `/api/projects/:id` | Project details & tasks | Bearer |
-| `PUT` | `/api/projects/:id` | Update project | Bearer |
-| `DELETE` | `/api/projects/:id` | Delete project & cascade tasks/comments | Bearer |
-| `GET` | `/api/tasks` | Filter/search tasks | Bearer |
-| `POST` | `/api/tasks` | Create task or bug | Bearer |
-| `GET` | `/api/tasks/:id` | Task details & comments | Bearer |
-| `PUT` | `/api/tasks/:id` | Update task status/priority/fields | Bearer |
+| `GET` | `/api/health` | API & MongoDB connection health check | Public |
+| `POST` | `/api/auth/register` | Register user & return JWT | Public |
+| `POST` | `/api/auth/login` | Authenticate user & return JWT | Public |
+| `GET` | `/api/auth/me` | Fetch authenticated user profile | Bearer |
+| `PUT` | `/api/auth/profile` | Update user profile & workspace preferences | Bearer |
+| `PUT` | `/api/auth/password` | Change password (`currentPassword` verified) | Bearer |
+| `GET` | `/api/dashboard` | Aggregated stats, enriched projects & board tasks | Bearer |
+| `GET` | `/api/projects` | List projects (`?search=`, `?status=`, `?category=`) | Bearer |
+| `POST` | `/api/projects` | Create a new project | Bearer |
+| `GET` | `/api/projects/:id` | Get single project & its tasks | Bearer |
+| `PUT` | `/api/projects/:id` | Update project fields | Bearer |
+| `DELETE` | `/api/projects/:id` | Delete project & cascade delete tasks/comments | Bearer |
+| `GET` | `/api/tasks` | Filter tasks (`?search=`, `?status=`, `?priority=`, `?issueType=`, `?projectId=`) | Bearer |
+| `POST` | `/api/tasks` | Create task or bug report | Bearer |
+| `GET` | `/api/tasks/:id` | Get task details & comments | Bearer |
+| `PUT` | `/api/tasks/:id` | Update task status, priority, type, or details | Bearer |
 | `DELETE` | `/api/tasks/:id` | Delete task & its comments | Bearer |
-| `POST` | `/api/tasks/:id/comments` | Add comment to task | Bearer |
-| `DELETE` | `/api/tasks/:taskId/comments/:commentId` | Delete comment | Bearer |
+| `GET` | `/api/tasks/:id/comments` | List comments for a task | Bearer |
+| `POST` | `/api/tasks/:id/comments` | Add a comment to a task | Bearer |
+| `DELETE` | `/api/tasks/:taskId/comments/:commentId` | Delete a comment authored by current user | Bearer |
 
 ---
 
-## Testing Evidence
+## 10. Testing Details
 
-Run the automated backend integration and MongoDB persistence test suite:
+Run the automated backend integration and MongoDB persistence test suite (`node:test` + `supertest`):
 
 ```bash
 cd backend
 npm test
 ```
 
-See [docs/TESTING_EVIDENCE.md](./docs/TESTING_EVIDENCE.md) for the full list of verified scenarios (project CRUD, task completion, invalid submissions, API error codes, and MongoDB persistence).
+Latest verified run: **12/12 tests passed** (`0` failures), covering:
+- Health & MongoDB connectivity check
+- Invalid form submissions (`400`), duplicate email registration (`409`), invalid credentials (`401`), and missing Bearer token (`401`)
+- Project creation, updating, malformed ObjectId handling (`400`), cascade deletion, and MongoDB persistence
+- Task creation, completion status transitions, dashboard completion percentage updates, multi-criteria search/filtering, and comment validation/CRUD
+
+Full API test cases, live browser workflow checks, and bugs fixed during testing are documented in [docs/testing-report.md](./docs/testing-report.md).
 
 ---
 
-## Screenshots
+## 11. Code0 AI Development Experience
 
-Screenshots captured from the running DevTrack application are stored in `docs/screenshots/`:
-- `docs/screenshots/dashboard.png` — Main Dashboard with KPI cards, My Projects, Quick Stats, and Task Board
-- `docs/screenshots/projects.png` — Projects management grid
-- `docs/screenshots/tasks.png` — My Tasks & Issues filterable view
+Genuine interactions with the **Code0 VS Code Extension** (3–5 documented activities covering prompts, outputs, and independent verification) are logged in [docs/code0-usage.md](./docs/code0-usage.md).
 
 ---
 
-## Code0 Usage Documentation
+## 12. Known Limitations
 
-See [docs/CODE0_REPORT.md](./docs/CODE0_REPORT.md) to document your genuine Code0 VS Code Extension interactions, outputs, and independent verifications during development.
+- **Single-User Workspace Scope**: Projects and tasks are scoped per authenticated user rather than shared across multi-member teams.
+- **No Pointer Drag-and-Drop on Kanban**: Task statuses update via quick-complete checkboxes, the My Tasks inline status dropdown, or the Task Details modal.
+- **Static Notification Preview**: The header notification bell surfaces static workspace tips rather than real-time push alerts.
+- **No Server-Side Pagination**: All user projects and tasks load in a single response, suitable for small/medium workspaces.
